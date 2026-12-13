@@ -65,20 +65,22 @@ export const projects: Project[] = [
   },
   {
     slug: "arabic-voice-whatsapp",
-    title: "Hijazi Arabic Voice Agent + WhatsApp Bot",
-    context: "AQIT · Saudi clinic",
+    title: "Bilingual Arabic Voice Receptionist + WhatsApp",
+    context: "AQIT · Saudi medical center",
     category: "Conversational AI",
     metric: { value: "<3s", label: "turn-taking in Arabic" },
     hook: "How do you serve patients in their own dialect, on the phone and on WhatsApp?",
     summary:
-      "A Hijazi Arabic voice agent that handles business and after-hours calls for a Saudi clinic, plus an LLM WhatsApp chatbot that books appointments and answers patient FAQs.",
+      "A 24/7 voice receptionist that speaks English and Saudi Hijazi Arabic, registers and verifies patients and books appointments against a live database. I built several versions, from cascaded STT → LLM → TTS pipelines to speech-to-speech, before the final OpenAI Realtime design was chosen.",
     highlights: [
-      "Sub-3-second turn-taking on live Arabic calls",
-      "WhatsApp booking extends self-service beyond phone calls",
-      "Unified dashboard for transcripts, costs and latency, with patient data encrypted at rest",
+      "Realtime model chosen after measuring tool-calling accuracy in Arabic across versions",
+      "Hold-then-confirm booking with a Postgres exclusion constraint: two callers can't book the same doctor",
+      "Field-level encryption of patient data, plus a bilingual recording-consent step before any data is collected",
+      "Co-built the WhatsApp booking bot; built the multi-clinic operations dashboard for calls, cost and latency",
     ],
-    stack: ["Voice AI", "LLMs", "WhatsApp", "Dashboard"], // TODO: confirm the actual stack
+    stack: ["LiveKit", "OpenAI Realtime", "Python", "PostgreSQL", "Docker", "WhatsApp", "Node.js"],
     visibility: "private",
+    caseStudy: "/work/arabic-voice-agent",
   },
   {
     slug: "contract-intelligence-rag",
