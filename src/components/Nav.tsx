@@ -1,3 +1,4 @@
+import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
 import { profile } from "@/content";
 
@@ -12,15 +13,15 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur">
       <nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-6">
-        <a href="/" className="font-mono text-sm font-semibold tracking-tight">
+        <Link href="/" className="font-mono text-sm font-semibold tracking-tight">
           {profile.shortName.split(" ")[0].toLowerCase()}
           <span className="text-accent">.ai</span>
-        </a>
+        </Link>
         <div className="flex items-center gap-5 text-sm text-muted">
           {sections.map((s) => (
-            <a key={s.href} href={s.href} className="hidden transition-colors hover:text-foreground sm:inline">
+            <Link key={s.href} href={s.href} className="hidden transition-colors hover:text-foreground sm:inline">
               {s.label}
-            </a>
+            </Link>
           ))}
           <a
             href={profile.links.resume}

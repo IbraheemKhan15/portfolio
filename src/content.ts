@@ -9,7 +9,7 @@ export const profile = {
   shortName: "Ibraheem Lughmani",
   role: "AI Engineer",
   status: "Open to roles · Islamabad or remote · PKT (UTC+5)",
-  headline: "I build voice agents and AI systems that run in production.",
+  headline: "AI Engineer building agents and LLM systems that run in production.",
   intro:
     "At CareCloud I lead 24/7 healthcare voice agents that answer 200–500 calls a day with no front-desk staff. I also build RAG, document-intelligence and WhatsApp agents, with a focus on low latency, reliability and HIPAA compliance.",
   email: "meetibraheem007@gmail.com",

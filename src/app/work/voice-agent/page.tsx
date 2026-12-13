@@ -1,8 +1,10 @@
+import Link from "next/link";
 // Case study: healthcare front-desk voice agent.
 // Sources: the CV, the agent's code, and the engineer's own account of the project.
 // Kept general on purpose: no client names, internal tool/API names, business details or patient data.
 import type { Metadata } from "next";
 import { Footer } from "@/components/Contact";
+import LiveCall from "@/components/LiveCall";
 import Nav from "@/components/Nav";
 import { profile } from "@/content";
 
@@ -74,9 +76,9 @@ export default function VoiceAgentCaseStudy() {
     <>
       <Nav />
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <a href="/#projects" className="font-mono text-sm text-muted transition-colors hover:text-accent">
+        <Link href="/#projects" className="font-mono text-sm text-muted transition-colors hover:text-accent">
           ← All projects
-        </a>
+        </Link>
 
         <p className="mt-10 font-mono text-sm text-accent">Case study · Voice AI · CareCloud</p>
         <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
@@ -95,6 +97,11 @@ export default function VoiceAgentCaseStudy() {
             </div>
           ))}
         </div>
+
+        <figure className="mt-10">
+          <LiveCall language={0} />
+          <figcaption className="mt-2 text-center text-xs text-muted">A simulated booking call: the agent verifies the caller, checks slots and books through tool calls.</figcaption>
+        </figure>
 
         <section className="mt-16">
           <H2>The problem</H2>
@@ -281,12 +288,12 @@ export default function VoiceAgentCaseStudy() {
             >
               Email me
             </a>
-            <a
+            <Link
               href="/#projects"
               className="rounded-md border border-border px-4 py-2 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
             >
               More projects
-            </a>
+            </Link>
           </div>
         </section>
       </main>

@@ -1,8 +1,10 @@
+import Link from "next/link";
 // Case study: bilingual (English / Saudi Hijazi Arabic) voice receptionist, WhatsApp bot and ops dashboard.
 // Sources: the CV, the project's repositories and documentation, and the engineer's own account.
 // Kept general on purpose: no clinic name, table names, credentials or patient data.
 import type { Metadata } from "next";
 import { Footer } from "@/components/Contact";
+import LiveCall from "@/components/LiveCall";
 import Nav from "@/components/Nav";
 import { profile } from "@/content";
 
@@ -97,9 +99,9 @@ export default function ArabicVoiceAgentCaseStudy() {
     <>
       <Nav />
       <main className="mx-auto w-full max-w-3xl px-6 py-16">
-        <a href="/#projects" className="font-mono text-sm text-muted transition-colors hover:text-accent">
+        <Link href="/#projects" className="font-mono text-sm text-muted transition-colors hover:text-accent">
           ← All projects
-        </a>
+        </Link>
 
         <p className="mt-10 font-mono text-sm text-accent">Case study · Conversational AI · AQIT</p>
         <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
@@ -119,6 +121,11 @@ export default function ArabicVoiceAgentCaseStudy() {
             </div>
           ))}
         </div>
+
+        <figure className="mt-10">
+          <LiveCall language={1} />
+          <figcaption className="mt-2 text-center text-xs text-muted">A simulated booking call in Saudi Hijazi Arabic, with the same tool calls behind it.</figcaption>
+        </figure>
 
         <section className="mt-16">
           <H2>The problem</H2>
@@ -264,12 +271,12 @@ export default function ArabicVoiceAgentCaseStudy() {
             >
               Email me
             </a>
-            <a
+            <Link
               href="/#projects"
               className="rounded-md border border-border px-4 py-2 text-sm text-foreground transition-colors hover:border-accent hover:text-accent"
             >
               More projects
-            </a>
+            </Link>
           </div>
         </section>
       </main>
