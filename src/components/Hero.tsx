@@ -33,15 +33,12 @@ export default function Hero() {
               {profile.status}
             </p>
 
-            <h1 className="mt-8 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
-              {profile.shortName}
-            </h1>
-            <p className="mt-4 font-mono text-lg text-accent sm:text-xl">
-              {profile.role}
+            <p className="mt-8 font-mono text-sm text-accent">
+              {profile.name} · {profile.role}
             </p>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl xl:text-6xl">
               {profile.intro}
-            </p>
+            </h1>
 
             <div className="mt-8 flex flex-wrap gap-3">
               {buttons.map((b) => (
