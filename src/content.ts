@@ -11,7 +11,7 @@ export const profile = {
   status: "Open to roles · Islamabad or remote · PKT (UTC+5)",
   headline: "AI Engineer building agents and LLM systems that run in production.",
   intro:
-    "At CareCloud I lead 24/7 healthcare voice agents that answer 200–500 calls a day with no front-desk staff. I also build RAG, document-intelligence and WhatsApp agents, with a focus on low latency, reliability and HIPAA compliance.",
+    "I build voice agents, RAG systems and document AI for healthcare and enterprise teams, with a focus on reliability and low latency.",
   email: "meetibraheem007@gmail.com",
   location: "Islamabad, Pakistan",
   links: {
@@ -21,11 +21,23 @@ export const profile = {
   },
 };
 
-export const stats = [
-  { value: "200–500", label: "calls a day handled by voice agents I own" },
-  { value: "60% → 10%", label: "unresolved calls after redesigning the flows" },
-  { value: "97%", label: "fewer hallucinations via constrained JSON outputs" },
-  { value: "16,000+", label: "documents searchable in a cited RAG chatbot" },
+// Tools shown in the scrolling strip under the hero.
+export const tools = [
+  "Python",
+  "LiveKit",
+  "OpenAI Realtime",
+  "Claude",
+  "Gemini",
+  "LangGraph",
+  "MCP",
+  "RAG",
+  "FastAPI",
+  "PostgreSQL",
+  "Docker",
+  "n8n",
+  "ElevenLabs",
+  "LangSmith",
+  "OpenTelemetry",
 ];
 
 export type Project = {

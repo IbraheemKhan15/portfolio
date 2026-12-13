@@ -1,5 +1,6 @@
 import RootCauseTree from "@/components/RootCauseTree";
-import { profile, stats } from "@/content";
+import TechMarquee from "@/components/TechMarquee";
+import { profile } from "@/content";
 
 const buttons = [
   { label: "View projects", href: "#projects", primary: true },
@@ -63,16 +64,7 @@ export default function Hero() {
           <RootCauseTree />
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="bg-background p-5">
-              <p className="whitespace-nowrap text-2xl font-semibold tracking-tight text-accent sm:text-3xl">
-                {s.value}
-              </p>
-              <p className="mt-2 text-sm leading-snug text-muted">{s.label}</p>
-            </div>
-          ))}
-        </div>
+        <TechMarquee />
       </div>
     </section>
   );
