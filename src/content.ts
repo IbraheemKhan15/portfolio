@@ -9,9 +9,8 @@ export const profile = {
   shortName: "Ibraheem Lughmani",
   role: "AI Engineer",
   status: "Open to roles · Islamabad or remote · PKT (UTC+5)",
-  headline: "AI Engineer building agents and LLM systems that run in production.",
   intro:
-    "I build voice agents, RAG systems and document AI for healthcare and enterprise teams, with a focus on reliability and low latency.",
+    "I turn real-world problems into AI systems that work.",
   email: "meetibraheem007@gmail.com",
   location: "Islamabad, Pakistan",
   links: {

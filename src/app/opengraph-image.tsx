@@ -43,17 +43,18 @@ export default function OpengraphImage() {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 30, color: "#22c55e" }}>{profile.name}</div>
         <div
           style={{
-            marginTop: 18,
-            fontSize: 64,
+            fontSize: 88,
             fontWeight: 700,
             lineHeight: 1.1,
             maxWidth: 1000,
           }}
         >
-          {profile.headline}
+          {profile.shortName}
+        </div>
+        <div style={{ marginTop: 16, fontSize: 40, color: "#22c55e" }}>
+          {profile.role}
         </div>
       </div>
 

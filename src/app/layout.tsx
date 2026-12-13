@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = `${profile.shortName}: AI Engineer, Voice Agents & Agentic AI`;
+const title = `${profile.shortName}: AI Engineer`;
 const description =
-  "AI Engineer in Islamabad building production voice agents (LiveKit, OpenAI Realtime, MCP), RAG systems and document intelligence for healthcare. Open to roles.";
+  "AI Engineer in Islamabad. I turn real-world problems into AI systems that work. Open to roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
