@@ -52,10 +52,10 @@ export const projects: Project[] = [
     metric: { value: "97%", label: "fewer hallucinations" },
     hook: "Can a voice agent run a clinic's front desk around the clock?",
     summary:
-      "A real-time voice agent that answers clinic calls, verifies patients and books appointments through tool calls. It serves enterprise healthcare clients at 200–500 calls a day.",
+      "After-hours, weekend and lunch-break calls used to go to voicemail and turn into missed appointments. This real-time agent answers every call, verifies patients and books, reschedules or cancels through tool calls, for enterprise healthcare clients at 200–500 calls a day.",
     highlights: [
       "Unresolved calls cut from 60% to 10% and per-turn latency cut by 2s, after root-cause analysis of live calls",
-      "Hallucinations cut by 97% by tracing failed calls and enforcing constrained JSON outputs",
+      "Hallucinations cut by 97% with a Python guardrail layer that validates every tool call: no invented patient IDs, cancelled appointments or duplicate registrations",
       "Booking efficiency up 25% and 90% patient satisfaction through idempotent booking",
       "Replaced an n8n-hosted MCP server with a Python MCP client: 20% lower latency, $10K+ saved a year",
     ],
