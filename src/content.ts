@@ -54,6 +54,27 @@ export type Project = {
   caseStudy?: string; // path to a write-up page, if there is one
 };
 
+// Hidden until the AI rebuild is real (see hrms-ai/). The old card claimed AI CV screening that the
+// original code never had, so it stays off the site until it is true.
+export const hiddenProjects: Project[] = [
+  {
+    slug: "ai-hrms",
+    title: "AI-Powered HR Management System",
+    context: "Final-year project · IST",
+    category: "Full-stack + AI",
+    metric: { value: "University-wide", label: "recruitment and onboarding" },
+    hook: "Can AI shortlist applicants instead of a stack of paper CVs?",
+    summary:
+      "An HR system for university-wide recruitment, onboarding and approvals that replaced manual processes, with AI-assisted CV screening.",
+    highlights: [
+      "Parses applicant CVs, matches them to job requirements and ranks shortlists",
+      "Digital approval workflows replace manual paperwork",
+    ],
+    stack: ["ASP.NET", "C#", "SQL Server", "AI CV screening"],
+    visibility: "private", // switch to "public" and add links once the repo is on GitHub
+  },
+];
+
 export const projects: Project[] = [
   {
     slug: "healthcare-voice-agent",
@@ -128,22 +149,6 @@ export const projects: Project[] = [
     stack: ["Python", "Qwen3 32B (self-hosted)", "Rule-based validation", "PDF extraction"],
     visibility: "private",
     caseStudy: "/work/document-audit",
-  },
-  {
-    slug: "ai-hrms",
-    title: "AI-Powered HR Management System",
-    context: "Final-year project · IST",
-    category: "Full-stack + AI",
-    metric: { value: "University-wide", label: "recruitment and onboarding" },
-    hook: "Can AI shortlist applicants instead of a stack of paper CVs?",
-    summary:
-      "An HR system for university-wide recruitment, onboarding and approvals that replaced manual processes, with AI-assisted CV screening.",
-    highlights: [
-      "Parses applicant CVs, matches them to job requirements and ranks shortlists",
-      "Digital approval workflows replace manual paperwork",
-    ],
-    stack: ["ASP.NET", "C#", "SQL Server", "AI CV screening"],
-    visibility: "private", // switch to "public" and add links once the repo is on GitHub
   },
 ];
 
