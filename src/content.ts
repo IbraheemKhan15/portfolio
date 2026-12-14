@@ -111,22 +111,23 @@ export const projects: Project[] = [
     visibility: "private",
   },
   {
-    slug: "fox-bot",
-    title: "Fox Bot: Document Evaluation + OCR",
+    slug: "audit-bot",
+    title: "Medical Record Audit Bot",
     context: "CareCloud",
     category: "Document Intelligence",
-    metric: { value: "90%+", label: "accuracy on 200 docs a day" },
-    hook: "How do you score a 250-page document in under 15 seconds, and trust the score?",
+    metric: { value: "90%+", label: "accuracy, signed off by auditors and clinicians" },
+    hook: "Can a 200-page medical record be audited in minutes instead of 40, and can the score be trusted?",
     summary:
-      "A hybrid system that pairs a self-hosted LLM with Python rule-based validation to score 150–250-page documents across 14 sections. It grew from a HIPAA-compliant Gemini OCR pipeline for onboarding and credentialing forms.",
+      "An audit bot that scores long patient records across 14 sections: Python rules check structured notes, and a self-hosted Qwen3 32B, prompted with each section's audit rules, checks dictated free text.",
     highlights: [
-      "Scores a 150–250-page document in under 15 seconds",
-      "90%+ accuracy on a 200-document daily test set",
-      "Scoring rubric codified with a 40-person review team using cited evidence: 1+ hour saved per document",
-      "OCR review dashboard: upload a form, verify auto-filled fields, save to the database in one click",
+      "Audits a ~200-page record in 1–3 minutes instead of 30–40, for 100–150 records a day",
+      "90%+ accuracy, tested by the audit team over three rounds of 35 documents and one of 170+",
+      "Results signed off by our clinical team, then confirmed by the customer",
+      "Audit rules codified with a 40-person review team",
     ],
-    stack: ["Python", "Self-hosted LLM", "Gemini Vision", "OCR", "Rule-based validation"],
+    stack: ["Python", "Qwen3 32B (self-hosted)", "Rule-based validation", "PDF extraction"],
     visibility: "private",
+    caseStudy: "/work/document-audit",
   },
   {
     slug: "ai-hrms",
@@ -148,6 +149,11 @@ export const projects: Project[] = [
 
 // Smaller pieces of work shown as a compact list under the project cards.
 export const otherWork = [
+  {
+    title: "HIPAA-compliant OCR pipeline",
+    note: "Gemini Vision extracts and validates fields from onboarding and credentialing forms; a review dashboard lets staff verify and save them in one click",
+    tag: "Document AI",
+  },
   {
     title: "Reusable voice-agent template",
     note: "Shared base for new clinic agents, traced with LangSmith, so onboarding a clinic is faster",
@@ -176,7 +182,7 @@ export const experience = [
       "Cut unresolved calls from 60% to 10% and per-turn latency by 2s",
       "Built a reusable voice-agent template, traced with LangSmith, for faster clinic onboarding",
       "Automated agent workflows in n8n with OAuth2 across multiple token sources",
-      "Architected Fox Bot, scoring 150–250-page documents in under 15 seconds",
+      "Architected an audit bot that scores ~200-page medical records in 1–3 minutes instead of 30–40",
     ],
   },
   {
