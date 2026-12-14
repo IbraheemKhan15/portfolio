@@ -28,6 +28,13 @@ const tradeoffs = [
   { aspect: "Cost", cascaded: "Cheaper per call", realtime: "Roughly 8× pricier audio tokens: a deliberate trade for speed and voice" },
 ];
 
+const targets = [
+  { label: "Latency", value: "Under 3 seconds per turn on a live call" },
+  { label: "Languages", value: "English and Saudi Hijazi Arabic" },
+  { label: "Tasks", value: "Patient registration, appointment scheduling and rescheduling" },
+  { label: "Hours", value: "Every call answered, including after hours and weekends" },
+];
+
 const flow = [
   "Recording consent, in both languages (explicit yes required)",
   "Language choice: English or Hijazi Arabic",
@@ -130,10 +137,28 @@ export default function ArabicVoiceAgentCaseStudy() {
         <section className="mt-16">
           <H2>The problem</H2>
           <p className="mt-4 leading-relaxed text-muted">
-            Patients call in Saudi Arabic, during business hours and after them. A useful receptionist has to understand the dialect, not
-            just formal Arabic, answer in a natural voice, and actually do things in the clinic&apos;s system, not just
-            take messages.
+            A medical center in Saudi Arabia was losing patients outside office hours. Calls after hours and at weekends
+            went unanswered, which frustrated existing patients, and new patients who called then often never called
+            back, so they became missed leads. It wanted a receptionist that picks up every call, day or night, and a WhatsApp option for
+            patients who would rather text, or send a voice note, than call.
           </p>
+          <p className="mt-4 leading-relaxed text-muted">
+            The hard part was the language. Patients speak Saudi Hijazi Arabic, a dialect, not formal Arabic, and on a live
+            phone call the agent has to understand it, answer in a natural voice and act in the clinic&apos;s system
+            within a few seconds.
+          </p>
+        </section>
+
+        <section className="mt-16">
+          <H2>The targets, set at the start</H2>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {targets.map((t) => (
+              <div key={t.label} className="reveal rounded-lg border border-border bg-surface px-4 py-3">
+                <p className="font-mono text-xs text-accent">{t.label}</p>
+                <p className="mt-1 text-sm">{t.value}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="mt-16">
@@ -213,6 +238,16 @@ export default function ArabicVoiceAgentCaseStudy() {
         </section>
 
         <section className="mt-16">
+          <H2>The WhatsApp chatbot</H2>
+          <p className="mt-4 leading-relaxed text-muted">
+            For patients who don&apos;t want to call. It handles the same jobs as the voice agent, booking and answering
+            clinic questions, over text. Long voice notes are transcribed and handled like a typed message. Text was the
+            easier channel: no turn-taking, no phone-line audio, and more time to reply. The voice agent was the real
+            challenge.
+          </p>
+        </section>
+
+        <section className="mt-16">
           <H2>The operations dashboard</H2>
           <p className="mt-4 leading-relaxed text-muted">
             A voice agent you can&apos;t see into is hard to trust. I built a multi-clinic dashboard (Node.js) that reads
@@ -231,7 +266,9 @@ export default function ArabicVoiceAgentCaseStudy() {
             An end-to-end suite runs every tool in order against a development database, the way the agent calls them:
             register, verify, update, search, hold, hold expiry, book, reschedule and cancel, cleaning up before each run
             so it repeats reliably. Every call is also stored with its transcript and a trace of every tool call. The
-            sub-3-second turn-taking was measured from call transcripts.
+            sub-3-second turn-taking was measured from call transcripts. Live calls were then tested in three
+            layers: first by me, then by a QA tester, and finally by the clinic&apos;s own staff, who checked the Hijazi
+            Arabic as native speakers.
           </p>
         </section>
 
