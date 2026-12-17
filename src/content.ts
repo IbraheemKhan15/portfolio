@@ -139,14 +139,14 @@ export const projects: Project[] = [
     metric: { value: "90%+", label: "accuracy, signed off by auditors and clinicians" },
     hook: "Can a 200-page medical record be audited in minutes instead of 40, and can the score be trusted?",
     summary:
-      "An audit bot that scores long patient records across 14 sections: Python rules check structured notes, and a self-hosted Qwen3 32B, prompted with each section's audit rules, checks dictated free text.",
+      "An audit bot that scores long patient records across 14 sections: Python rules make the exact checks, and a self-hosted Qwen3.5 35B-A3B makes the judgment calls on free text and dictated notes, with code checking every answer.",
     highlights: [
       "Audits a ~200-page record in 1–3 minutes instead of 30–40, for 100–150 records a day",
       "90%+ accuracy, tested by the audit team over three rounds of 35 documents and one of 170+",
       "Results signed off by our clinical team, then confirmed by the customer",
       "Audit rules codified with a 40-person review team",
     ],
-    stack: ["Python", "Qwen3 32B (self-hosted)", "Rule-based validation", "PDF extraction"],
+    stack: ["Python", "Qwen3.5 35B-A3B (self-hosted)", "Rule-based validation", "PDF extraction"],
     visibility: "private",
     caseStudy: "/work/document-audit",
   },
